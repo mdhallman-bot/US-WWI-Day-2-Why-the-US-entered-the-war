@@ -36,10 +36,17 @@
 <section id="sources" class="lesson-panel" hidden><h2>Why 1917? · Read the original sources</h2>
 <div class="sequence"><span>1915 · <i>Lusitania</i> sinks</span> → <span>1916 · Germany pledges limits</span> → <span>Feb. 1917 · Unrestricted attacks resume</span> → <span>Mar. 1917 · Telegram becomes public</span> → <span>Apr. 1917 · U.S. declares war on Germany</span></div>
 <p data-gloss>The U.S. stayed neutral after the 1915 sinking. Look for evidence of how the risks changed by 1917. Read each chunk, select the words you want to mark, and choose <strong>Highlight selection</strong>. You can also type or paste a quotation into the note below the chunk.</p>
+<article id="lusitania"><h3>May 1915 · The sinking of the <i>Lusitania</i></h3>
+<p data-gloss>A German submarine torpedoed the British passenger liner off Ireland on May 7, 1915. More than 1,100 people died, including more than 100 Americans. The United States protested and stayed neutral.</p>
+<div class="grid"><figure><a href="https://www.loc.gov/resource/cph.3b09596/" target="_blank" rel="noopener"><img loading="lazy" src="https://tile.loc.gov/storage-services/service/pnp/cph/3b00000/3b09000/3b09500/3b09596r.jpg" alt="The Lusitania afloat, with four smokestacks."></a><figcaption>The <i>Lusitania</i> before the sinking · Library of Congress</figcaption></figure>
+<figure><a href="https://www.rte.ie/news/special-reports/2015/0506/699127-lusitania/" target="_blank" rel="noopener"><img loading="lazy" src="https://www.rte.ie/images/000a899f-800.jpg" alt="Sonar survey showing the outline of the Lusitania wreck on the seabed."></a><figcaption>The wreck off Ireland · 2015 sonar survey by INFOMAR and the National Monuments Service, via RTÉ</figcaption></figure></div>
+<blockquote>“1,300 Die as Lusitania Goes to Bottom”</blockquote><p class="small">The <i>New-York Tribune</i>, May 8, 1915. The headline reflects an early estimate. <a href="https://www.loc.gov/resource/sn83030214/1915-05-08/ed-1/?sp=1" target="_blank" rel="noopener">Read the front page</a>.</p>
+<p data-gloss><strong>What was in the cargo?</strong> A U.S. Treasury report listed rifle cartridges and shrapnel among the cargo. These were recorded shipments. U.S. inspectors reported finding no guns mounted on the ship. <a href="https://history.state.gov/historicaldocuments/frus1914-20v01/d342" target="_blank" rel="noopener">Read the cargo report</a>.</p>
+<p data-gloss><strong>Consider both arguments.</strong> Germany argued the cargo helped Britain fight. The U.S. protested an attack without warning that gave passengers no chance to reach safety. Does military cargo make a passenger ship a legitimate target? What responsibility does an attacker have to protect the people aboard?</p></article>
 <div id="practice-timeline"></div><div id="readings"></div>
 <div id="practice-limits"></div><h3>Explain why the timing matters</h3><div id="causalResponse"></div>
 <button class="continue" type="button" data-next="check">Continue</button></section>
-<section id="check" class="lesson-panel" hidden><h2>Closing check · Three questions</h2><p>Use the graph, timeline, and original passages. Choose one answer per question. Submit all three to see feedback. Your first submission is the one used for the check.</p><div id="quiz"></div><button id="submit-quiz" type="button">Submit three answers</button><p id="quiz-status" role="status"></p><div id="quiz-feedback"></div><p><strong>Next lesson:</strong> Now that we’ve examined why the United States entered the war, should Congress have declared war?</p><div class="tools"></div></section>
+<section id="check" class="lesson-panel" hidden><h2>Closing check · Three questions</h2><p>Use the graph, timeline, and original passages. Choose one answer per question and click Submit Answer under each. The three closing answers are recorded as a set after the last one is submitted.</p><div id="quiz"></div><p id="quiz-status" role="status"></p><div id="quiz-feedback"></div><p><strong>Next lesson:</strong> Now that we’ve examined why the United States entered the war, should Congress have declared war?</p><div class="tools"></div></section>
 </div></main><script>
 const CLOUD_URL='https://script.google.com/macros/s/AKfycbzQoJok8Evk1fgY7dMjasaUbPyhEV65YudCBIvzyT1TOy_8wPobiOaBXryLawZDwANn/exec';
 const LESSON='wwi_day2_us_entry_1917_v2';
@@ -107,7 +114,7 @@ function syncBattlefieldRanks(){
 }
 for(const r of readings)writings['note_'+r.id]=[r.prompt,...r.frames];
 function response(id){
- const [p,a,b]=writings[id];return '<label for="answer-'+id+'">'+gloss(p)+'</label><textarea id="answer-'+id+'" maxlength="2400" data-field="'+id+'" rows="3"></textarea><p class="frames">'+esc(a)+'<br>'+esc(b)+'</p>';
+ const [p,a,b]=writings[id];return '<label for="answer-'+id+'">'+gloss(p)+'</label><textarea id="answer-'+id+'" maxlength="2400" data-field="'+id+'" rows="3"></textarea><p class="frames">'+esc(a)+'<br>'+esc(b)+'</p><button type="button" data-submit-writing="'+id+'">Submit Answer</button><span id="writing-status-'+id+'" class="small" role="status"></span>';
 }
 $('openingResponse').innerHTML=response('openingResponse');
 $('truce-reflection').innerHTML=response('truceReflection');
@@ -207,10 +214,10 @@ function renderItem(q) {
  const i=quiz.indexOf(q);
  return '<fieldset id="group-'+q.id+'"><legend>'+esc(q.prompt)+'</legend>'+[...choiceOrders[i]].map(k=>'<label><input type="radio" name="'+q.id+'" data-field="'+q.id+'" value="'+k+'"> '+esc(q.options[k])+'</label>').join('')+'</fieldset>';
 }
-$('quiz').innerHTML=closing.map(renderItem).join('');
+$('quiz').innerHTML=closing.map(q=>renderItem(q)+'<button type="button" id="submit-'+q.id+'">Submit Answer</button><p id="feedback-'+q.id+'" role="status"></p>').join('');
 ['practice-trade','practice-limits','practice-timeline'].forEach((mount,i)=>{
  const q=practice[i];
- $(mount).innerHTML='<h3>Check your thinking</h3>'+renderItem(q)+'<button type="button" id="submit-'+q.id+'">Check answer</button><p id="feedback-'+q.id+'" role="status"></p>';
+ $(mount).innerHTML='<h3>Check your thinking</h3>'+renderItem(q)+'<button type="button" id="submit-'+q.id+'">Submit Answer</button><p id="feedback-'+q.id+'" role="status"></p>';
  $('submit-'+q.id).onclick=()=>{
   if(!state.fields[q.id]) { $('feedback-'+q.id).textContent='Choose an answer first.';return; }
   state.fields[q.id+'_submitted']=new Date().toISOString();
@@ -256,17 +263,24 @@ function quizDisplay(){
   if(locked)$('feedback-'+q.id).textContent=(state.fields[q.id]===q.key?'Correct. ':'Review. ')+q.feedback;
  }
  const submitted=Boolean(state.fields.quizSubmitted);
- for(const q of closing)$('group-'+q.id).disabled=submitted;
- $('submit-quiz').disabled=submitted;
+ for(const q of closing){
+  const locked=submitted||Boolean(state.fields[q.id+'_submitted']);
+  $('group-'+q.id).disabled=locked;
+  $('submit-'+q.id).disabled=locked;
+  if(locked)$('feedback-'+q.id).textContent=submitted?'Included in the closing submission.':'Answer submitted on this device. Finish the remaining closing questions to record the set.';
+ }
  if(!submitted)return;
  const correct=closing.filter(q=>state.fields[q.id]===q.key).length;
  $('quiz-status').textContent='Closing score: '+correct+' of '+closing.length+'.';
  $('quiz-feedback').innerHTML=closing.map((q,i)=>'<p class="feedback"><strong>'+ (i+1)+'. '+(state.fields[q.id]===q.key?'Correct':'Review')+' · '+esc(q.skill)+'</strong><br>'+esc(q.feedback)+'</p>').join('');
 }
-$('submit-quiz').onclick=()=>{
- if(state.fields.quizSubmitted)return;
- if(closing.some(q=>!state.fields[q.id])){$('quiz-status').textContent='Choose an answer for all three questions first.';return}
- state.fields.quizSubmitted=new Date().toISOString();persist();quizDisplay();
+for(const q of closing)$('submit-'+q.id).onclick=()=>{
+ if(state.fields.quizSubmitted||state.fields[q.id+'_submitted'])return;
+ if(!state.fields[q.id]){$('feedback-'+q.id).textContent='Choose an answer first.';return;}
+ const time=new Date().toISOString();
+ state.fields[q.id+'_submitted']=time;
+ if(closing.every(item=>state.fields[item.id+'_submitted']))state.fields.quizSubmitted=time;
+ persist();quizDisplay();
 };
 function persist(){local();complete();if(CLOUD_URL)schedule()}
 const key=()=>LESSON+'_'+alias;
@@ -372,6 +386,15 @@ document.addEventListener('input',e=>{
  state.fields[id]=e.target.value;
  if(e.target.classList.contains('battle-rank'))syncBattlefieldRanks();
  persist();
+});
+document.addEventListener('click',e=>{
+ const id=e.target.dataset.submitWriting;
+ if(!id||!state)return;
+ const feedback=$('writing-status-'+id);
+ if(!String(state.fields[id]||'').trim()){feedback.textContent='Write an answer first.';return;}
+ const saved=local();
+ feedback.textContent=saved?'Saved on this device.':'Check the save status above.';
+ if(CLOUD_URL)schedule(0);
 });
 window.addEventListener('online',()=>{if(state&&CLOUD_URL)schedule(0)});
 const references='Sources: New York State U.S. History Regents export table (2014); Woodrow Wilson, Address to Congress (Apr. 2, 1917), Office of the Historian; Zimmermann Telegram (1917), National Archives; Imperial War Museums photographs Q 53324, Q 5578, Q 70168 and HU 96909; National Army Museum; Library of Congress; Canadian War Museum.';

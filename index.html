@@ -344,6 +344,7 @@ async function begin(){
  document.querySelectorAll('input[type=radio][data-field]').forEach(el=>{el.checked=state.fields[el.dataset.field]===el.value});
  readings.forEach(renderText);
  quizDisplay();complete();local();$('gate').hidden=true;$('work').hidden=false;
+ showSection('opening',true);
  if(CLOUD_URL&&prior&&!blocked&&hash(state)!==meta.verified)schedule();
 }
 

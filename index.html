@@ -520,7 +520,7 @@ function exportRows(){
  }
  battlefieldRanks.forEach((select,i)=>rows.push(['Battlefield rank '+(i+1),state.fields[select.id]||'(blank)']));
  for(const [i,q] of quiz.entries())rows.push([(i+1)+'. '+q.prompt,q.options[state.fields[q.id]]||'(blank)']);
- rows.push(['Five-question check',state.fields.quizSubmitted?'Submitted':'Not yet submitted']);
+ rows.push(['Three-question closing check',state.fields.quizSubmitted?'Submitted':'Not yet submitted']);
  return rows;
 }
 const pdfReminder=document.createElement('dialog');

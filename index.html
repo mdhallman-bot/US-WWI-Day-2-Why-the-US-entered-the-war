@@ -26,8 +26,7 @@
 <blockquote>“On both sides fellows stood on the parapet and shouted across greetings to each other.”</blockquote>
 <p>In the same entry, Eve recalled men talking, trading souvenirs and playing football in his area. <a href="https://ww1.nam.ac.uk/1331/news/christmas-truce/" target="_blank" rel="noopener">Read the diary excerpt at the National Army Museum</a>.</p>
 <p><a href="https://www.youtube.com/watch?v=-eJn3j7Qr9A" target="_blank" rel="noopener"><strong>Watch the Sainsbury’s Christmas Truce commercial</strong></a> (about 3½ minutes). The ad dramatizes a real event. Its characters and chocolate exchange are part of the story it tells.</p>
-<p><strong>Discuss.</strong> The soldiers could choose to stop shooting for a day. Who had the power to end the war? What does the gap between their choices tell you about who makes decisions and who lives with the consequences?</p>
-<p class="frames">The soldiers could decide ___, but ___ had the power to ___.<br>The diary shows soldiers could ___ in their own sector. That matters because ___.</p>
+<h3>Write a reflection</h3><div id="truce-reflection"></div>
 <button class="continue" type="button" data-next="trade">Continue</button></section>
 <section id="trade" class="lesson-panel" hidden><h2>Source A · Who was buying U.S. goods?</h2><p data-gloss>Each line shows the dollar value of U.S. exports to one country over time. Compare the directions of the two lines. Open the table for exact values.</p><div id="trade-chart"></div>
 <details><summary>Read the same data in a table</summary><table><caption>U.S. exports in millions of dollars, rounded</caption><thead><tr><th>Year</th><th>Great Britain</th><th>Germany</th></tr></thead><tbody><tr><th>1914</th><td>594.3</td><td>344.8</td></tr><tr><th>1915</th><td>911.8</td><td>28.9</td></tr><tr><th>1916</th><td>1,526.7</td><td>0.3</td></tr></tbody></table></details>
@@ -91,6 +90,7 @@ const readings=[
  terms:['adherence','mediate'],prompt:'What did Germany expect submarine warfare to accomplish? What can the telegram tell us about Germany’s plan that Wilson’s speech cannot tell us on its own?',frames:['Germany expected its submarines to ___. The telegram shows Germany planned to ___.','Zimmermann expected ___, as shown by ___. This adds evidence about Germany’s intent to ___.']}
 ];
 const writings={
+ truceReflection:['Some soldiers greeted, talked with, or played soccer with men they had been ordered to fight. After the truce, why might someone follow an order to shoot at the same people? Use one detail from Eve’s diary or the film. Explain what might make the order hard to refuse.','In the diary or film, I noticed ___. A soldier might still follow the order because ___.','The moment when ___ shows how soldiers could see the people across the trenches differently. Back in the trenches, ___ could make refusing an order difficult because ___.'],
  battlefieldCompare:['Choose two cards. What does one specific detail from each card show about how soldiers attacked, defended themselves, or stayed alive?','In the ___ card, I notice ___. In the ___ card, I notice ___. These details show ___.','The first card shows ___, while the second shows ___. Together they help explain why soldiers had to ___.'],
  battlefieldJustify:['Why did you rank your first card above your second? Use a specific detail from either card to explain which had a bigger effect on how people fought.','I ranked ___ above ___ because the detail about ___ shows ___.','Both ___ and ___ changed fighting, but ___ had a bigger effect because ___. The detail that supports my judgment is ___.'],
  openingResponse:['Can a country stay neutral while trading more with one side? Make an initial judgment and say what might change your mind.','I think it can / cannot stay neutral because ___. I might change my mind if ___.','Trading more with one side matters because ___. I would reconsider neutrality if ___.'],
@@ -110,6 +110,7 @@ function response(id){
  const [p,a,b]=writings[id];return '<label for="answer-'+id+'">'+gloss(p)+'</label><textarea id="answer-'+id+'" maxlength="2400" data-field="'+id+'" rows="3"></textarea><p class="frames">'+esc(a)+'<br>'+esc(b)+'</p>';
 }
 $('openingResponse').innerHTML=response('openingResponse');
+$('truce-reflection').innerHTML=response('truceReflection');
 $('battlefield-compare').innerHTML=response('battlefieldCompare');
 $('battlefield-justify').innerHTML=response('battlefieldJustify');
 $('causalResponse').innerHTML=response('causalResponse');

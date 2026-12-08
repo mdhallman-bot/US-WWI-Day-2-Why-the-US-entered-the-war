@@ -58,7 +58,7 @@
 <aside><h3>Try it with coaching</h3><ol><li>Underline the claim in your mind. Focus on <strong>what Germany changed</strong>.</li><li>Find one detail from each source that addresses that change. Ask where the accounts agree.</li><li>Check the limit. A source can show what leaders planned or publicly argued. What would it take to show how lawmakers decided?</li></ol></aside>
 <div id="corroboration-guided"></div>
 <h3>Now try it with three sources</h3><div id="corroboration-independent"></div>
-<button class="continue" type="button" data-next="check">Continue</button></section>
+<button class="continue" type="button" data-next="check">Submit and Continue</button></section>
 <section id="check" class="lesson-panel" hidden><h2>Closing check · Three questions</h2><p>Use the graph, timeline, and original passages. Choose one answer per question and click Submit Answer under each. The three closing answers are recorded as a set after the last one is submitted.</p><div id="quiz"></div><p id="quiz-status" role="status"></p><div id="quiz-feedback"></div><p><strong>Next lesson:</strong> Now that we’ve examined why the United States entered the war, should Congress have declared war?</p><div class="tools"></div></section>
 </div></main><script>
 const CLOUD_URL='https://script.google.com/macros/s/AKfycbzQoJok8Evk1fgY7dMjasaUbPyhEV65YudCBIvzyT1TOy_8wPobiOaBXryLawZDwANn/exec';
@@ -110,8 +110,6 @@ const readings=[
  terms:['adherence','mediate'],prompt:'What did Germany expect submarine warfare to accomplish? What can the telegram tell us about Germany’s plan that Wilson’s speech cannot tell us on its own?',frames:['Germany expected its submarines to ___. The telegram shows Germany planned to ___.','Zimmermann expected ___, as shown by ___. This adds evidence about Germany’s intent to ___.']}
 ];
 const writings={
- corroborationGuided:['How do Wilson’s address (B) and the Zimmermann Telegram (C) both support the claim that Germany changed its submarine policy in early 1917? Use one detail from each, then explain what the telegram adds about Germany’s intentions.','Wilson says ___. Zimmermann says ___. Both support the claim that ___. The telegram adds that Germany hoped ___.','Wilson describes ___ from the U.S. perspective. Germany’s telegram confirms ___ and adds ___ about what German leaders wanted.'],
- corroborationIndependent:['A student argues that the rise in trade with Britain proves Congress entered the war to protect trade. Use A, B, and C to evaluate that claim. What does each source contribute, and what evidence would you still need about Congress?','A shows ___. B gives Wilson’s reason that ___. C adds ___. To know what persuaded Congress, I would need ___.','The trade data supports the narrower claim that ___. B and C help explain why ___ in 1917. To judge whether trade drove Congress’s decision, I would look for ___.'],
  truceReflection:['Some soldiers greeted, talked with, or played soccer with men they had been ordered to fight. After the truce, why might someone follow an order to shoot at the same people? Use one detail from Eve’s diary or the film. Explain what might make the order hard to refuse.','In the diary or film, I noticed ___. A soldier might still follow the order because ___.','The moment when ___ shows how soldiers could see the people across the trenches differently. Back in the trenches, ___ could make refusing an order difficult because ___.'],
  battlefieldCompare:['Choose two cards. What does one specific detail from each card show about how soldiers attacked, defended themselves, or stayed alive?','In the ___ card, I notice ___. In the ___ card, I notice ___. These details show ___.','The first card shows ___, while the second shows ___. Together they help explain why soldiers had to ___.'],
  battlefieldJustify:['Why did you rank your first card above your second? Use a specific detail from either card to explain which had a bigger effect on how people fought.','I ranked ___ above ___ because the detail about ___ shows ___.','Both ___ and ___ changed fighting, but ___ had a bigger effect because ___. The detail that supports my judgment is ___.'],
@@ -133,8 +131,6 @@ function response(id){
 }
 $('openingResponse').innerHTML=response('openingResponse');
 $('truce-reflection').innerHTML=response('truceReflection');
-$('corroboration-guided').innerHTML=response('corroborationGuided');
-$('corroboration-independent').innerHTML=response('corroborationIndependent');
 $('battlefield-compare').innerHTML=response('battlefieldCompare');
 $('battlefield-justify').innerHTML=response('battlefieldJustify');
 $('causalResponse').innerHTML=response('causalResponse');
@@ -183,6 +179,34 @@ const quiz=[
     "feedback": "Removing restrictions changed the risk facing neutral ships at that point. The earlier sinking showed that the danger already existed."
   },
   {
+    "id": "wwi2_practice_4",
+    "skill": "Corroboration and limits",
+    "stimulus": "Multiple sources",
+    "prompt": "Which comparison best shows how Wilson’s address and the Zimmermann Telegram corroborate each other about German submarine warfare?",
+    "options": {
+      "A": "Wilson and Zimmermann both describe attacks on American ships they knew had already taken place.",
+      "B": "Wilson describes earlier limits being removed, and Zimmermann announces a plan to begin unrestricted attacks.",
+      "C": "Wilson urges Congress to declare war, and Zimmermann predicts that Congress will respond by declaring war.",
+      "D": "Wilson and Zimmermann both argue that attacks could continue without putting neutral countries at risk."
+    },
+    "key": "B",
+    "feedback": "Wilson describes the change from the U.S. perspective. Zimmermann’s telegram provides separate evidence that Germany planned to begin unrestricted attacks. The telegram also says Germany still hoped the U.S. would stay neutral."
+  },
+  {
+    "id": "wwi2_practice_5",
+    "skill": "Corroboration and limits",
+    "stimulus": "Multiple sources",
+    "prompt": "A student claims Congress entered the war mainly to protect trade with Britain. Which evaluation best accounts for all three sources?",
+    "options": {
+      "A": "The graph shows growing trade with Britain, and Wilson’s speech and the telegram confirm that protecting exports drove Congress’s decision.",
+      "B": "The graph shows trade shifted toward Britain, and both documents confirm that Germany expected the United States to enter the war.",
+      "C": "The graph shows Britain gained a larger share of the trade shown, while both documents establish that lawmakers feared Mexico more than submarine attacks.",
+      "D": "The graph shows a trade shift and the documents clarify the submarine dispute. Congress’s main motive still needs evidence."
+    },
+    "key": "D",
+    "feedback": "The graph establishes the trade trend. Wilson explains his public case about the attacks, and Zimmermann confirms Germany’s plans. Evidence from lawmakers would help test the claim about Congress’s main motive."
+  },
+  {
     "skill": "Evidence selection",
     "stimulus": "Historical text",
     "prompt": "Which detail from Wilson’s address best supports his claim that Germany’s policy threatened countries outside the war?",
@@ -225,14 +249,14 @@ const quiz=[
     "id": "wwi2_close_3"
   }
 ];
-const choiceOrders=['BADC','CBDA','CDBA','ABCD','BCDA','ABCD'];
-const practice = quiz.slice(0,3), closing = quiz.slice(3);
+const choiceOrders=['BADC','CBDA','CDBA','DCBA','ACDB','ABCD','BCDA','ABCD'];
+const practice = quiz.slice(0,5), closing = quiz.slice(5);
 function renderItem(q) {
  const i=quiz.indexOf(q);
  return '<fieldset id="group-'+q.id+'"><legend>'+esc(q.prompt)+'</legend>'+[...choiceOrders[i]].map(k=>'<label><input type="radio" name="'+q.id+'" data-field="'+q.id+'" value="'+k+'"> '+esc(q.options[k])+'</label>').join('')+'</fieldset>';
 }
 $('quiz').innerHTML=closing.map(q=>renderItem(q)+'<button type="button" id="submit-'+q.id+'">Submit Answer</button><p id="feedback-'+q.id+'" role="status"></p>').join('');
-['practice-trade','practice-limits','practice-timeline'].forEach((mount,i)=>{
+['practice-trade','practice-limits','practice-timeline','corroboration-guided','corroboration-independent'].forEach((mount,i)=>{
  const q=practice[i];
  $(mount).innerHTML='<h3>Check your thinking</h3>'+renderItem(q)+'<button type="button" id="submit-'+q.id+'">Submit Answer</button><p id="feedback-'+q.id+'" role="status"></p>';
  $('submit-'+q.id).onclick=()=>{

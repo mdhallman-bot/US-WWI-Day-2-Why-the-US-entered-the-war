@@ -428,6 +428,54 @@ function exportRows(){
  rows.push(['Five-question check',state.fields.quizSubmitted?'Submitted':'Not yet submitted']);
  return rows;
 }
+const pdfReminder=document.createElement('dialog');
+pdfReminder.setAttribute('aria-labelledby','pdf-reminder-title');
+pdfReminder.style.width='min(90vw, 36rem)';
+document.body.append(pdfReminder);
+function checkQuizBeforePdf(download, opener){
+ if(!state)return;
+ const missing=new Map();
+ for(const q of quiz){
+  const isPractice=practice.includes(q);
+  const submitted=Boolean(state.fields[q.id+'_submitted']||(!isPractice&&state.fields.quizSubmitted));
+  if(submitted)continue;
+  const sectionId=$('group-'+q.id).closest('.lesson-panel').id;
+  if(!missing.has(sectionId))missing.set(sectionId,[]);
+  missing.get(sectionId).push(q);
+ }
+ if(!missing.size){download();return;}
+ const heading=document.createElement('h2');
+ heading.id='pdf-reminder-title';
+ heading.textContent='Quiz answers still to submit';
+ const message=document.createElement('p');
+ const count=Array.from(missing.values()).reduce((total,questions)=>total+questions.length,0);
+ message.textContent=(quiz.length-count)+' of '+quiz.length+' quiz answers submitted. Choose a tab below to finish.';
+ const list=document.createElement('ul');
+ for(const [id,questions] of missing){
+  const item=document.createElement('li');
+  const jump=document.createElement('button');
+  jump.type='button';
+  const tab=sectionTabs.find(tab=>tab.dataset.section===id);
+  jump.textContent=tab.textContent+' · '+questions.length+' to submit';
+  jump.onclick=()=>{
+   pdfReminder.close();
+   showSection(id,true);
+   $('group-'+questions[0].id).querySelector('input').focus();
+  };
+  item.append(jump);
+  list.append(item);
+ }
+ const proceed=document.createElement('button');
+ proceed.type='button';
+ proceed.textContent='Download partial PDF';
+ proceed.onclick=()=>{pdfReminder.close();download();};
+ const cancel=document.createElement('button');
+ cancel.type='button';
+ cancel.textContent='Cancel';
+ cancel.onclick=()=>{pdfReminder.close();opener.focus();};
+ pdfReminder.replaceChildren(heading,message,list,cancel,proceed);
+ pdfReminder.showModal();
+}
 function assignmentPdf(){
  local();
  if(!window.jspdf){alert('Assignment PDF unavailable. Use Emergency PDF.');return}
@@ -450,6 +498,6 @@ function emergency(){
  w.document.close();w.focus();w.print();
 }
 for(const bar of document.querySelectorAll('.tools'))for(const [label,fn] of [['Save now',()=>{local();if(CLOUD_URL&&!blocked){clearTimeout(timer);push()}}],['Download Assignment PDF',assignmentPdf],['Emergency PDF',emergency]]){
- const button=document.createElement('button');button.type='button';button.textContent=label;button.onclick=fn;bar.append(button);
+ const button=document.createElement('button');button.type='button';button.textContent=label;button.onclick=fn===assignmentPdf||fn===emergency?()=>checkQuizBeforePdf(fn,button):fn;bar.append(button);
 }
 </script></body></html>

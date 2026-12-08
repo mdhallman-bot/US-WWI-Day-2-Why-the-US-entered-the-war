@@ -50,11 +50,21 @@
 <button class="continue" type="button" data-next="corroboration">Submit and Continue</button></section>
 <section id="corroboration" class="lesson-panel" hidden><h2>Corroboration · What can these sources show together?</h2><aside class="evidence-routine" aria-label="Evidence routine"><ol><li><strong>What changed?</strong> What change do the sources describe?</li><li><strong>What’s your evidence?</strong> Which details support the same claim?</li><li><strong>What can’t it tell you?</strong> What question remains open after comparing them?</li></ol></aside>
 <p><strong>Corroborate</strong> means to check whether another source supports the same claim. Sources can also add different pieces to an explanation. Ask yourself which job each source is doing.</p>
+<aside><h3>Teacher-led walkthrough · Two accounts of the <i>Lusitania</i></h3>
+<p><strong>Source 1 · <i>New-York Tribune</i>, May 8, 1915.</strong> The next day’s front page reported that the liner had been torpedoed and gave an early death toll of 1,300. <a href="https://www.loc.gov/resource/sn83030214/1915-05-08/ed-1/?sp=1" target="_blank" rel="noopener">Read the front page</a>.</p>
+<p><strong>Source 2 · The U-20 commander’s war diary.</strong> The German commander recorded the attack and described the liner sinking as he watched through his submarine’s periscope. <a href="https://docsteach.org/document/english-translation-u20-war-diary/" target="_blank" rel="noopener">Read the diary</a>.</p>
+<p><strong>Pause and discuss.</strong> Which claim can we support with both sources? What would we need to check the newspaper’s death toll?</p>
+<details><summary>Reveal the model</summary><ol>
+<li><strong>What the sources show or say.</strong> The newspaper says the ship was torpedoed. The commander describes his submarine’s attack. Both support the claim that a submarine attacked the liner.</li>
+<li><strong>What I infer.</strong> The newspaper’s death toll was probably provisional because it appeared the next day. The commander’s view through a periscope could tell him the ship was sinking, but would give him little basis to count the dead.</li>
+<li><strong>How I’d test it.</strong> I’d compare a later passenger and crew list with survivor records. A total close to 1,300 would support the early report. A substantially different total would make me revise it.</li>
+</ol></details></aside>
 <div class="grid">
 <article><h3>A · U.S. exports</h3><p>From 1914 to 1916, exports to Britain rose from $594.3 million to $1,526.7 million. Exports to Germany fell from $344.8 million to $0.3 million.</p><button type="button" data-review-source="trade">Review the trade graph</button></article>
-<article><h3>B · Wilson’s address to Congress</h3><blockquote>“The new policy has swept every restriction aside.”</blockquote><p>Wilson also describes attacks on ships from neutral countries. He was asking Congress to declare war.</p></article>
+<article><h3>B · Wilson’s address to Congress</h3><p>In April 1917, Wilson asked Congress to declare war. Just before this quote, he described Germany’s earlier <strong>restrictions</strong> on submarine attacks. Germany had promised to spare passenger ships and, under certain conditions, warn other ships and give crews a chance to escape.</p><blockquote>“The new policy has swept every restriction aside.”</blockquote><p>Wilson also describes attacks on ships from neutral countries. He was asking Congress to declare war.</p></article>
 <article><h3>C · Zimmermann Telegram</h3><blockquote>“We intend to begin on the first of February unrestricted submarine warfare. We shall endeavor in spite of this to keep the United States of America neutral.”</blockquote><p>Germany also proposed an alliance with Mexico if the United States entered the war.</p><button type="button" data-review-source="sources">Review the original documents</button></article>
 </div>
+<fieldset><legend>Evidence scratchpad</legend><p>Use one or two short notes per box. Keep what you can point to in the sources separate from what you infer. Then name evidence that could strengthen or weaken your inference.</p><div id="scratch-direct"></div><div id="scratch-infer"></div><div id="scratch-test"></div></fieldset>
 <aside><h3>Try it with coaching</h3><ol><li>Underline the claim in your mind. Focus on <strong>what Germany changed</strong>.</li><li>Find one detail from each source that addresses that change. Ask where the accounts agree.</li><li>Check the limit. A source can show what leaders planned or publicly argued. What would it take to show how lawmakers decided?</li></ol></aside>
 <div id="corroboration-guided"></div>
 <h3>Now try it with three sources</h3><div id="corroboration-independent"></div>
@@ -160,6 +170,9 @@ const readings=[
  terms:['adherence','mediate'],prompt:'What did Germany expect submarine warfare to accomplish? What can the telegram tell us about Germany’s plan that Wilson’s speech cannot tell us on its own?',frames:['Germany expected its submarines to ___. The telegram shows Germany planned to ___.','Zimmermann expected ___, as shown by ___. This adds evidence about Germany’s intent to ___.']}
 ];
 const writings={
+ scratchDirect:['What the source shows or says. Name the source and record a number, quotation, or detail you can point to.','Source ___ shows or says ___.','The detail I can point to in Source ___ is ___.'],
+ scratchInfer:['What I infer. What might that detail suggest? Explain why.','This detail might suggest ___ because ___.','A reasonable inference is ___ because the source shows ___.'],
+ scratchTest:['How I’d test it. Name another source and say what you’d look for to strengthen or weaken your inference.','I would look for ___ in ___. That would strengthen or weaken my inference because ___.','If ___ showed ___, I would keep or revise my inference because ___.'],
  tradeMove:['Record your comparison and your question about U.S. entry.','U.S. exports to ___ changed from $___ million in ___ to $___ million in ___. The graph leaves me wondering ___.','Between ___ and ___, U.S. exports to ___ went from $___ million to $___ million. To explain U.S. entry, I would still ask ___.'],
  truceReflection:['Some soldiers greeted, talked with, or played soccer with men they had been ordered to fight. After the truce, why might someone follow an order to shoot at the same people? Use one detail from Eve’s diary or the film. Explain what might make the order hard to refuse.','In the diary or film, I noticed ___. A soldier might still follow the order because ___.','The moment when ___ shows how soldiers could see the people across the trenches differently. Back in the trenches, ___ could make refusing an order difficult because ___.'],
  battlefieldCompare:['1. Name two photo cards. 2. Describe one specific detail from each. 3. Explain what the details show about how soldiers attacked, defended themselves, or stayed alive.','In the ___ card, I notice ___. In the ___ card, I notice ___. These details show ___.','The first card shows ___, while the second shows ___. Together they help explain why soldiers had to ___.'],
@@ -181,6 +194,9 @@ function response(id){
  const [p,a,b]=writings[id];return '<label for="answer-'+id+'">'+gloss(p)+'</label><textarea id="answer-'+id+'" maxlength="2400" data-field="'+id+'" rows="3"></textarea><p class="frames">'+esc(a)+'<br>'+esc(b)+'</p><button type="button" data-submit-writing="'+id+'">Submit Answer</button><span id="writing-status-'+id+'" class="small" role="status"></span>';
 }
 $('openingResponse').innerHTML=response('openingResponse');
+$('scratch-direct').innerHTML=response('scratchDirect');
+$('scratch-infer').innerHTML=response('scratchInfer');
+$('scratch-test').innerHTML=response('scratchTest');
 $('trade-move-response').innerHTML=response('tradeMove');
 $('truce-reflection').innerHTML=response('truceReflection');
 $('battlefield-compare').innerHTML=response('battlefieldCompare');

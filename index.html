@@ -32,7 +32,7 @@
 <details><summary>Read the same data in a table</summary><table><caption>U.S. exports in millions of dollars, rounded</caption><thead><tr><th>Year</th><th>Great Britain</th><th>Germany</th></tr></thead><tbody><tr><th>1914</th><td>594.3</td><td>344.8</td></tr><tr><th>1915</th><td>911.8</td><td>28.9</td></tr><tr><th>1916</th><td>1,526.7</td><td>0.3</td></tr></tbody></table></details>
 <p class="small">Data reproduced from the January 2014 New York State U.S. History Regents assessment. The totals are values of goods, in dollars, across the years shown. <a href="https://www.nysedregents.org/ushistorygov/114/ushg12014v2.pdf#page=4" target="_blank" rel="noopener">View the published data table</a>.</p>
 <aside><strong>Try the move together.</strong> Name one change, cite two numbers, and identify one question the graph leaves open about U.S. entry. An export total tells us about trade. A speech or government document can help us investigate what decision-makers said motivated them.</aside>
-<div id="practice-trade"></div><button class="continue" type="button" data-next="sources">Continue</button></section>
+<div id="practice-trade"></div><button class="continue" type="button" data-next="sources">Submit and Continue</button></section>
 <section id="sources" class="lesson-panel" hidden><h2>Why 1917? · Read the original sources</h2>
 <div class="sequence"><span>1915 · <i>Lusitania</i> sinks</span> → <span>1916 · Germany pledges limits</span> → <span>Feb. 1917 · Unrestricted attacks resume</span> → <span>Mar. 1917 · Telegram becomes public</span> → <span>Apr. 1917 · U.S. declares war on Germany</span></div>
 <p data-gloss>The U.S. stayed neutral after the 1915 sinking. Look for evidence of how the risks changed by 1917. Read each chunk, select the words you want to mark, and choose <strong>Highlight selection</strong>. You can also type or paste a quotation into the note below the chunk.</p>
@@ -45,7 +45,7 @@
 <p data-gloss><strong>Consider both arguments.</strong> Germany argued the cargo helped Britain fight. The U.S. protested an attack without warning that gave passengers no chance to reach safety. Does military cargo make a passenger ship a legitimate target? What responsibility does an attacker have to protect the people aboard?</p></article>
 <div id="practice-timeline"></div><div id="readings"></div>
 <div id="practice-limits"></div><h3>Explain why the timing matters</h3><div id="causalResponse"></div>
-<button class="continue" type="button" data-next="check">Continue</button></section>
+<button class="continue" type="button" data-next="check">Submit and Continue</button></section>
 <section id="check" class="lesson-panel" hidden><h2>Closing check · Three questions</h2><p>Use the graph, timeline, and original passages. Choose one answer per question and click Submit Answer under each. The three closing answers are recorded as a set after the last one is submitted.</p><div id="quiz"></div><p id="quiz-status" role="status"></p><div id="quiz-feedback"></div><p><strong>Next lesson:</strong> Now that we’ve examined why the United States entered the war, should Congress have declared war?</p><div class="tools"></div></section>
 </div></main><script>
 const CLOUD_URL='https://script.google.com/macros/s/AKfycbzQoJok8Evk1fgY7dMjasaUbPyhEV65YudCBIvzyT1TOy_8wPobiOaBXryLawZDwANn/exec';
@@ -348,8 +348,26 @@ function showSection(id, moveFocus){
  }
 }
 for(const tab of sectionTabs)tab.addEventListener('click',()=>showSection(tab.dataset.section,true));
-document.querySelectorAll('[data-next]').forEach(button=>
- button.addEventListener('click',()=>showSection(button.dataset.next,true)));
+document.querySelectorAll('[data-next]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const section=button.closest('.lesson-panel');
+  const pending=practice.filter(q=>section.contains($('group-'+q.id))&&!state.fields[q.id+'_submitted']);
+  const unanswered=pending.find(q=>!state.fields[q.id]);
+  if(unanswered){
+   const group=$('group-'+unanswered.id);
+   $('feedback-'+unanswered.id).textContent='Choose an answer before continuing.';
+   group.querySelector('input').focus();
+   return;
+  }
+  if(pending.length){
+   const time=new Date().toISOString();
+   for(const q of pending)state.fields[q.id+'_submitted']=time;
+   persist();
+   quizDisplay();
+  }
+  showSection(button.dataset.next,true);
+ });
+});
 async function begin(){
  alias=$('alias').value.trim().toUpperCase();
  if(!/^(?=(?:.*[A-Z]){2})(?=(?:.*[0-9]){2})[A-Z0-9]{4,20}$/.test(alias)){$('gateStatus').textContent='Use 2 or more letters and 2 or more numbers.';return}
